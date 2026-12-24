@@ -1,8 +1,6 @@
-/* KiberOne: мобильное меню, валидация формы заявки, плавная прокрутка. */
 (function () {
   'use strict';
 
-  // Мобильное меню
   var toggle = document.getElementById('menuToggle');
   var nav = document.getElementById('nav');
   if (toggle && nav) {
@@ -11,7 +9,7 @@
       toggle.setAttribute('aria-expanded', String(open));
       toggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
     });
-    // закрываем меню после выбора пункта
+    
     nav.addEventListener('click', function (e) {
       if (e.target.tagName === 'A') {
         nav.classList.remove('is-open');
@@ -20,7 +18,6 @@
     });
   }
 
-  // Валидация формы заявки (страница покупки ПО)
   var form = document.getElementById('orderForm');
   if (form) {
     var success = document.getElementById('formSuccess');
@@ -77,7 +74,7 @@
           var result = window.KiberShop.placeOrder(form);
           message = 'Заявка №' + result.order.id + ' принята. Мы свяжемся с вами для уточнения стоимости.';
         } catch (err) {
-          // Серверных ошибок тут нет: это проверки данных из учёта заказов
+          
           if (err && err.fields) {
             Object.keys(err.fields).forEach(function (name) {
               if (form.elements[name]) showError(form.elements[name], err.fields[name]);
@@ -100,7 +97,6 @@
     });
   }
 
-  // Окно записи на занятие (index.html)
   var dialog = document.getElementById('trialDialog');
   var trialForm = document.getElementById('trialForm');
   if (dialog && trialForm && typeof dialog.showModal === 'function') {
@@ -184,7 +180,6 @@
 
     if (closeBtn) closeBtn.addEventListener('click', closeTrial);
 
-    // клик по подложке закрывает окно
     dialog.addEventListener('click', function (e) {
       if (e.target === dialog) closeTrial();
     });
