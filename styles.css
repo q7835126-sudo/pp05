@@ -1,7 +1,3 @@
-/* KiberOne: общие стили и сетка.
-   Сетка: 12 колонок (margin 140, gutter 30) для 1920 и 1440,
-   8 колонок (margin 32, gutter 20) для 768, 4 колонки (margin 16, gutter 12) для 360. */
-
 :root {
   --ink: #0F172A;
   --orange: #FF6B2C;
@@ -41,8 +37,6 @@ a { color: inherit; text-decoration: none; }
 
 img { max-width: 100%; display: block; }
 
-/* ---------- сетка ---------- */
-
 .container {
   padding-left: var(--margin);
   padding-right: var(--margin);
@@ -55,9 +49,6 @@ img { max-width: 100%; display: block; }
   row-gap: 0;
 }
 
-/* Пролёты: на десктопе 12 колонок, на планшете 8, на телефоне 4.
-   Карточки по 4 в ряд (span 3) на 12 колонках, по 2 в ряд (span 4) на 8,
-   по 1 в ряд (span 4 из 4) на 4. */
 .full { grid-column: 1 / -1; }
 .span-6 { grid-column: span 6; }
 .span-5 { grid-column: span 5; }
@@ -84,8 +75,6 @@ img { max-width: 100%; display: block; }
   .span-4, .span-3, .span-6, .span-5, .span-8 { grid-column: span 4; }
 }
 
-/* ---------- кнопки ---------- */
-
 .btn {
   display: inline-flex;
   align-items: center;
@@ -110,8 +99,6 @@ img { max-width: 100%; display: block; }
 .btn-soft    { background: var(--soft); color: var(--ink); }
 
 .btn-block { width: 100%; }
-
-/* ---------- шапка ---------- */
 
 .site-header {
   height: 96px;
@@ -183,8 +170,6 @@ img { max-width: 100%; display: block; }
   .logo { font-size: 20px; }
 }
 
-/* ---------- типографика секций ---------- */
-
 .eyebrow {
   font-size: 14px;
   font-weight: 700;
@@ -237,8 +222,6 @@ img { max-width: 100%; display: block; }
   .card-text { font-size: 15px; }
 }
 
-/* ---------- секции ---------- */
-
 .section { padding-top: 88px; }
 .section-tight { padding-top: 64px; }
 
@@ -249,8 +232,6 @@ img { max-width: 100%; display: block; }
 @media (max-width: 767px) {
   .section { padding-top: 48px; }
 }
-
-/* ---------- карточки ---------- */
 
 .card {
   background: var(--soft);
@@ -278,8 +259,6 @@ img { max-width: 100%; display: block; }
   .card { padding: 22px; min-height: 0; }
 }
 
-/* ---------- шаги и преимущества ---------- */
-
 .step-num {
   font-size: 48px;
   font-weight: 800;
@@ -292,8 +271,6 @@ img { max-width: 100%; display: block; }
   padding-top: 24px;
 }
 .adv:nth-child(even) { border-top-color: var(--orange); }
-
-/* ---------- призыв ---------- */
 
 .cta {
   background: var(--orange);
@@ -324,8 +301,6 @@ img { max-width: 100%; display: block; }
   .cta h2 { font-size: 26px; }
 }
 
-/* ---------- футер ---------- */
-
 .site-footer {
   margin-top: 96px;
   background: var(--ink);
@@ -338,11 +313,10 @@ img { max-width: 100%; display: block; }
 .site-footer p, .site-footer li { font-size: 15px; color: var(--light); line-height: 1.6; margin: 0; }
 .site-footer ul { list-style: none; padding: 0; margin: 0; }
 .site-footer .logo { color: var(--white); }
-/* Колонки футера: 4 в ряд на 12 колонках, 2 в ряд на 8, по одной на 4 */
+
 .f-col { grid-column: span 3; }
 .f-brand { grid-column: span 3; }
 
-/* Шапка: логотип, меню и кнопки */
 .h-logo { grid-column: span 3; }
 .h-nav { grid-column: span 6; justify-self: center; }
 .h-actions { grid-column: span 3; }
@@ -360,8 +334,6 @@ img { max-width: 100%; display: block; }
   .h-logo { grid-column: span 2; }
   .h-actions { grid-column: span 2; }
 }
-
-/* ---------- формы ---------- */
 
 .field-label {
   display: block;
@@ -426,8 +398,6 @@ img { max-width: 100%; display: block; }
 }
 .form-success.is-visible { display: block; }
 
-/* ---------- страница покупки ПО ---------- */
-
 .hero-card {
   background: var(--ink);
   color: var(--white);
@@ -470,8 +440,6 @@ img { max-width: 100%; display: block; }
 }
 
 .order-form { row-gap: 0; }
-
-/* ---------- окно записи на занятие ---------- */
 
 .trial-dialog {
   width: min(560px, calc(100% - 32px));
@@ -532,8 +500,6 @@ select.field { appearance: auto; }
   .trial-title { font-size: 22px; }
 }
 
-/* ---------- доступность ---------- */
-
 .visually-hidden {
   position: absolute !important;
   width: 1px; height: 1px;
@@ -547,7 +513,6 @@ select.field { appearance: auto; }
   .btn:hover { transform: none; }
 }
 
-/* вход по роли (главная) */
 .auth-open {
   background: none; border: 0; cursor: pointer; font: inherit; font-size: 16px; font-weight: 500;
   color: var(--ink); padding: 10px 4px;
