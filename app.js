@@ -1,6 +1,3 @@
-/*
- * Интерфейс учёта заказов KiberOne. Использует KiberDB и KiberBiz.
- */
 (function () {
   'use strict';
 
@@ -27,7 +24,6 @@
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
 
-  // ---- Сообщения и ошибки ---------------------------------------------------
   function alertMsg(text, type) {
     var box = $('alertBox');
     box.textContent = text;
@@ -70,7 +66,6 @@
     return out;
   }
 
-  // ---- Права: скрываем недоступные действия --------------------------------
   function applyRole() {
     $$('[data-need]').forEach(function (el) {
       el.hidden = !BIZ.can(state.role, el.getAttribute('data-need'));
@@ -80,7 +75,6 @@
 
   function can(action) { return BIZ.can(state.role, action); }
 
-  // ---- Заказы ---------------------------------------------------------------
   function fillOrderSelects() {
     var clients = db.table('clients').all().sort(function (a, b) { return a.name.localeCompare(b.name, 'ru'); });
     var products = db.table('products').all().sort(function (a, b) { return a.title.localeCompare(b.title, 'ru'); });
@@ -160,7 +154,6 @@
     renderAll();
   }
 
-  // ---- Клиенты --------------------------------------------------------------
   function renderClients() {
     var q = String($('clientSearch').value || '').trim().toLowerCase();
     var rows = db.table('clients').all().filter(function (c) {
@@ -218,7 +211,6 @@
     }
   }
 
-  // ---- Программы ------------------------------------------------------------
   function renderProducts() {
     $('productsTable').querySelector('tbody').innerHTML = db.table('products').all().map(function (p) {
       var actions = can('product.write')
@@ -272,7 +264,6 @@
     }
   }
 
-  // ---- Удаление (общий обработчик) ------------------------------------------
   function onDeleteClick(e) {
     var btn = e.target.closest('[data-del]');
     if (!btn) return;
@@ -283,7 +274,6 @@
     renderAll();
   }
 
-  // ---- Отчёт ----------------------------------------------------------------
   function renderReport() {
     var rep = BIZ.report(db);
     $('kpiTotal').textContent = rep.totalOrders;
@@ -298,7 +288,6 @@
     $('productReportEmpty').hidden = rep.byProduct.length > 0;
   }
 
-  // ---- Навигация и общие обработчики ----------------------------------------
   function showTab(name) {
     state.tab = name;
     $$('.app-tab').forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-tab') === name); });
@@ -373,7 +362,6 @@
     });
   }
 
-  // ---- Запуск: без входа содержимое не показываем -------------------------
   var session = window.KiberAuth && window.KiberAuth.getSession();
   if (!session) {
     $('appGate').hidden = false;
@@ -392,7 +380,6 @@
   fillOrderSelects();
   renderAll();
 
-  // Заявки с сайта (kupka.html) или другая вкладка приложения: обновляем список
   window.addEventListener('storage', function (e) {
     if (e.key !== DB.DEFAULT_KEY) return;
     db.load();
