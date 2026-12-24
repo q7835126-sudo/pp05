@@ -1,12 +1,6 @@
-/*
- * Бизнес-логика KiberOne: роли, проверка вводимых значений,
- * состояния заказа, поиск/фильтрация/сортировка и отчёты.
- * Не зависит от DOM, поэтому тестируется в Node.js.
- */
 (function (root) {
   'use strict';
 
-  // ---- Роли и права ----------------------------------------------------------
   var ROLES = {
     viewer:  { label: 'Гость (только просмотр)', can: ['view'] },
     manager: { label: 'Менеджер', can: ['view', 'client.write', 'order.create', 'order.status'] },
@@ -18,7 +12,6 @@
     return !!r && r.can.indexOf(action) !== -1;
   }
 
-  // ---- Состояния заказа ------------------------------------------------------
   var STATUSES = {
     new:       { label: 'Новый',       next: ['approved', 'cancelled'] },
     approved:  { label: 'Подтверждён', next: ['paid', 'cancelled'] },
@@ -31,7 +24,6 @@
     return (STATUSES[status] && STATUSES[status].next) || [];
   }
 
-  // ---- Ошибки ----------------------------------------------------------------
   function BizError(message, code, fields) {
     var e = new Error(message);
     e.name = 'BizError';
@@ -40,7 +32,6 @@
     return e;
   }
 
-  // ---- Проверка вводимых значений -------------------------------------------
   var RX = {
     name: /^[A-Za-zА-Яа-яЁё][A-Za-zА-Яа-яЁё\s\-.]{1,99}$/,
     email: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/,
@@ -101,7 +92,6 @@
     return { ok: ok, errors: errors, value: value };
   }
 
-  // ---- Действия с данными (с проверкой ролей и правил) ----------------------
   function requireRight(role, action) {
     if (!can(role, action)) {
       throw BizError('Недостаточно прав для действия: ' + action, 'FORBIDDEN');
@@ -161,11 +151,8 @@
     return wrapDb(function () { return db.table(table).remove(id); });
   }
 
-  // ---- Заявка с сайта (страница покупки ПО) ----------------------------------
-  // Посетитель без входа: создаётся заказ со статусом «Новый».
-  // Клиент ищется по e-mail или телефону, при отсутствии создаётся новый.
   function createSiteOrder(db, data) {
-    db.load(); // берём свежие данные, если app.html уже что-то записал
+    db.load();
     var errors = {};
 
     var productId = Number(data.program);
@@ -215,8 +202,6 @@
     });
   }
 
-  // ---- Поиск, фильтрация, сортировка -----------------------------------------
-  // Заказы с именами клиента и программы для отображения
   function orderRows(db) {
     var clients = {}, products = {};
     db.table('clients').all().forEach(function (c) { clients[c.id] = c; });
@@ -262,8 +247,6 @@
     return out;
   }
 
-  // ---- Отчёты ----------------------------------------------------------------
-  // Выручка учитывается только для оплаченных и активированных заказов
   var REVENUE_STATUSES = ['paid', 'activated'];
 
   function report(db) {
