@@ -1,15 +1,8 @@
-/*
- * Клиентская имитация базы данных KiberOne.
- * Работает полностью в браузере: данные хранятся в localStorage и
- * сохраняются между сеансами. В Node.js (для тестов) storage можно
- * передать объектом с методами getItem / setItem / removeItem.
- */
 (function (root) {
   'use strict';
 
   var DEFAULT_KEY = 'kiberone_db_v1';
 
-  // Схема таблиц: внешние ключи и правила удаления
   var SCHEMA = {
     products: { fields: ['title', 'vendor', 'category', 'price', 'seats', 'term_months'], fks: {} },
     clients:  { fields: ['name', 'email', 'phone', 'company'], fks: {} },
@@ -60,8 +53,6 @@
     this.load();
   }
 
-  // ---- Хранение между сеансами ----------------------------------------------
-
   Database.prototype.load = function () {
     var raw = null;
     try { raw = this.storage.getItem(this.key); } catch (err) { raw = null; }
@@ -72,7 +63,6 @@
       this.state = parsed;
       return true;
     } catch (err) {
-      // Повреждённые данные не должны ронять приложение: начинаем с чистой базы
       this.state = { meta: { version: 1, seeded: false }, seq: {}, tables: {} };
       Object.keys(SCHEMA).forEach(function (t) {
         this.state.tables[t] = [];
@@ -99,8 +89,6 @@
     }, this);
   };
 
-  // ---- Таблицы ---------------------------------------------------------------
-
   Database.prototype.table = function (name) {
     if (!SCHEMA[name]) throw DBError('Нет таблицы: ' + name, 'NO_TABLE');
     return new Table(this, name);
@@ -114,7 +102,6 @@
 
   Table.prototype._rows = function () { return this.db.state.tables[this.name]; };
 
-  // Генерация идентификаторов: автоинкремент на каждую таблицу
   Table.prototype._nextId = function () {
     this.db.state.seq[this.name] += 1;
     return this.db.state.seq[this.name];
@@ -164,7 +151,7 @@
     if (idx === -1) throw DBError('Запись не найдена: ' + this.name + ' #' + id, 'NOT_FOUND');
     var next = clone(rows[idx]);
     Object.keys(patch).forEach(function (k) {
-      if (k === 'id') return; // id менять нельзя
+      if (k === 'id') return; //
       if (this.schema.fields.indexOf(k) === -1) return;
       next[k] = patch[k];
     }, this);
@@ -178,7 +165,6 @@
     var rows = this._rows();
     var idx = rows.findIndex(function (r) { return r.id === id; });
     if (idx === -1) throw DBError('Запись не найдена: ' + this.name + ' #' + id, 'NOT_FOUND');
-    // Ссылочная целостность: нельзя удалить запись, на которую ссылаются другие таблицы
     var self = this;
     Object.keys(SCHEMA).forEach(function (t) {
       var fks = SCHEMA[t].fks;
@@ -194,8 +180,6 @@
     this.db.save();
     return true;
   };
-
-  // ---- Начальные тестовые данные --------------------------------------------
 
   Database.prototype.seed = function () {
     if (this.state.meta.seeded) return false;
