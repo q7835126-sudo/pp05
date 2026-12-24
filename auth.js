@@ -1,8 +1,3 @@
-/*
- * Вход по роли. Сессия хранится в sessionStorage: действует в текущей вкладке
- * до её закрытия. Модуль работает и на главной (окно входа), и в app.html
- * (чтение роли и выход).
- */
 (function () {
   'use strict';
 
@@ -34,15 +29,14 @@
   var api = { KEY: KEY, ROLES: ROLES, ROLE_LABELS: ROLE_LABELS, getSession: getSession, login: login, logout: logout };
   window.KiberAuth = api;
 
-  // ---- Логика главной страницы -------------------------------------------
   var dialog = document.getElementById('authDialog');
-  if (!dialog) return; // мы в app.html
+  if (!dialog) return;
 
   var form = document.getElementById('authForm');
   var errorBox = document.getElementById('authError');
   var loginBtn = document.querySelector('[data-open-auth]');
   var appBtns = document.querySelectorAll('[data-open-app]');
-  var pendingTarget = null; // куда перейти после входа
+  var pendingTarget = null;
 
   function refreshHeader() {
     var s = getSession();
@@ -71,7 +65,6 @@
   if (loginBtn) {
     loginBtn.addEventListener('click', function () {
       if (getSession()) {
-        // Кнопка работает как «Выйти», если вход уже выполнен
         logout();
         refreshHeader();
         return;
@@ -92,7 +85,6 @@
 
   document.getElementById('authClose').addEventListener('click', closeDialog);
   dialog.addEventListener('click', function (e) {
-    // Клик по фону (вне содержимого диалога) закрывает окно
     if (e.target === dialog) closeDialog();
   });
 
