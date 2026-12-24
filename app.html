@@ -7,8 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="app.css">
 </head>
 <body class="app-body">
 
@@ -25,7 +25,6 @@
   </div>
 </header>
 
-<!-- Экран для тех, кто не вошёл: содержимое приложения не показывается -->
 <section class="container app-gate" id="appGate" hidden>
   <h1 class="h2">Войдите, чтобы открыть приложение</h1>
   <p class="lead">Вход выполняется на главной странице. Выберите роль: гость, менеджер или администратор.</p>
@@ -43,7 +42,6 @@
 
     <div id="alertBox" class="app-alert full" role="alert" hidden></div>
 
-    <!-- Заказы -->
     <section class="app-panel full" id="tab-orders">
       <div class="app-toolbar">
         <input class="field app-search" id="orderSearch" type="search" placeholder="Поиск по клиенту, программе, комментарию" aria-label="Поиск заказов">
@@ -108,7 +106,6 @@
       </div>
     </section>
 
-    <!-- Клиенты -->
     <section class="app-panel full" id="tab-clients" hidden>
       <div class="app-toolbar">
         <input class="field app-search" id="clientSearch" type="search" placeholder="Поиск по ФИО, e-mail, компании" aria-label="Поиск клиентов">
@@ -155,7 +152,6 @@
       </div>
     </section>
 
-    <!-- Программы -->
     <section class="app-panel full" id="tab-products" hidden>
       <div class="app-toolbar">
         <span class="app-hint">Редактирование программ доступно администратору.</span>
@@ -211,7 +207,6 @@
       </div>
     </section>
 
-    <!-- Отчёт -->
     <section class="app-panel full" id="tab-report" hidden>
       <div class="app-kpis">
         <div class="app-kpi"><span>Всего заказов</span><strong id="kpiTotal">0</strong></div>
@@ -233,9 +228,9 @@
   </div>
 </main>
 
-<script src="js/db.js"></script>
-<script src="js/business.js"></script>
-<script src="js/auth.js"></script>
-<script src="js/app.js"></script>
+<script src="db.js"></script>
+<script src="business.js"></script>
+<script src="auth.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
