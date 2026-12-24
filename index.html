@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KiberOne — школа программирования</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="site-header container">
+  <div class="grid">
+    <a class="logo h-logo" href="index.html">KiberOne<span>.</span></a>
+    <nav class="nav h-nav" id="nav" aria-label="Основная навигация">
+      <a href="#courses">Курсы</a>
+      <a href="#how">Как учимся</a>
+      <a href="#teachers">Преподаватели</a>
+      <a href="#contacts">Контакты</a>
+      <a class="btn btn-primary nav-cta" href="kupka.html">Купить ПО</a>
+    </nav>
+    <div class="header-actions h-actions">
+      <button type="button" class="auth-open" data-open-auth>Войти</button>
+      <button type="button" class="btn btn-dark" data-open-trial style="padding:12px 20px;min-height:44px;font-size:15px;">Пробный урок</button>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="nav" aria-label="Открыть меню">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- Герой -->
+  <section class="container section" style="padding-top:72px;">
+    <div class="grid">
+      <div class="span-6">
+        <p class="eyebrow">Школа программирования для детей и подростков</p>
+        <h1 class="h1">Учим программировать с&nbsp;первого урока</h1>
+        <p class="lead">Практика в маленьких группах, собственные проекты в&nbsp;портфолио и&nbsp;преподаватели из IT.</p>
+        <div style="display:flex;gap:14px;margin-top:36px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" data-open-trial style="min-width:300px;">Записаться на пробный урок</button>
+          <a class="btn btn-soft" href="#courses" style="min-width:240px;">Смотреть программы</a>
+          <button type="button" class="btn btn-dark" data-open-app style="min-width:240px;">Открыть приложение</button>
+        </div>
+      </div>
+      <div class="span-6" style="background:var(--ink);border-radius:24px;padding:40px;color:#CBD5E1;font-family:'Inter',monospace;font-size:18px;line-height:1.7;min-height:440px;display:flex;flex-direction:column;justify-content:center;">
+        <div style="color:#64748B;">// мой первый проект</div>
+        <div><span style="color:#FF6B2C;">for</span> (let i = 1; i &lt;= 3; i++) {</div>
+        <div style="padding-left:28px;">console.log(<span style="color:#86EFAC;">"Привет, KiberOne!"</span>);</div>
+        <div>}</div>
+        <div style="margin-top:22px;color:#64748B;">// результат</div>
+        <div style="color:#86EFAC;">Привет, KiberOne! ×3</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Курсы -->
+  <section class="container section" id="courses">
+    <div class="grid" style="align-items:end;margin-bottom:28px;">
+      <h2 class="h2 full">Курсы</h2>
+    </div>
+    <div class="grid" id="courseGrid">
+      <article class="item-card card">
+        <span class="tag">7–10 лет</span>
+        <h3 class="card-title">Scratch: первые игры</h3>
+        <p class="card-text">Логика, циклы и свои игры на блоках.</p>
+        <div class="card-price">от [ЦЕНА] ₽ / мес</div>
+      </article>
+      <article class="item-card card">
+        <span class="tag">11–14 лет</span>
+        <h3 class="card-title">Python с нуля</h3>
+        <p class="card-text">Синтаксис, алгоритмы и первый бот.</p>
+        <div class="card-price">от [ЦЕНА] ₽ / мес</div>
+      </article>
+      <article class="item-card card">
+        <span class="tag">14+ лет</span>
+        <h3 class="card-title">Веб: HTML, CSS, JS</h3>
+        <p class="card-text">Сайт от вёрстки до интерактивности.</p>
+        <div class="card-price">от [ЦЕНА] ₽ / мес</div>
+      </article>
+      <article class="item-card card">
+        <span class="tag">13+ лет</span>
+        <h3 class="card-title">Разработка игр на Unity</h3>
+        <p class="card-text">Уровни, персонаж и публикация игры.</p>
+        <div class="card-price">от [ЦЕНА] ₽ / мес</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Преимущества -->
+  <section class="container section-tight" id="teachers">
+    <div class="grid">
+      <div class="item-adv adv" style="padding-bottom:8px;">
+        <h3 class="card-title">Группы до 8 человек</h3>
+        <p class="card-text" style="margin-top:12px;">Преподаватель видит каждого ученика и успевает разобрать ошибки на уроке.</p>
+      </div>
+      <div class="item-adv adv" style="padding-bottom:8px;">
+        <h3 class="card-title">Проекты с первого месяца</h3>
+        <p class="card-text" style="margin-top:12px;">Каждый курс заканчивается работающим проектом, который можно показать.</p>
+      </div>
+      <div class="item-adv adv" style="padding-bottom:8px;">
+        <h3 class="card-title">Преподаватели-практики</h3>
+        <p class="card-text" style="margin-top:12px;">Разработчики из реальных команд, которые сами пишут код каждый день.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Как учимся -->
+  <section class="container section" id="how">
+    <p class="eyebrow">Как учимся</p>
+    <div class="grid">
+      <div class="item-step"><div class="step-num">01</div><h3 class="card-title" style="margin-top:12px;font-size:22px;">Пробный урок</h3><p class="card-text" style="margin-top:8px;">Бесплатно, 60 минут, без обязательств.</p></div>
+      <div class="item-step"><div class="step-num">02</div><h3 class="card-title" style="margin-top:12px;font-size:22px;">Выбор курса</h3><p class="card-text" style="margin-top:8px;">Подберём программу под возраст и цель.</p></div>
+      <div class="item-step"><div class="step-num">03</div><h3 class="card-title" style="margin-top:12px;font-size:22px;">Обучение</h3><p class="card-text" style="margin-top:8px;">Два занятия в неделю, домашние задания.</p></div>
+      <div class="item-step"><div class="step-num">04</div><h3 class="card-title" style="margin-top:12px;font-size:22px;">Проект и сертификат</h3><p class="card-text" style="margin-top:8px;">Защита проекта и именной сертификат.</p></div>
+    </div>
+  </section>
+
+  <!-- Призыв -->
+  <section class="container section" id="trial">
+    <div class="cta">
+      <h2>Запишите ребёнка на пробный урок бесплатно</h2>
+      <button type="button" class="btn btn-dark" data-open-trial style="min-width:200px;">Записаться</button>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer container" id="contacts">
+  <div class="grid">
+    <div class="f-col f-brand">
+      <div class="logo">KiberOne<span>.</span></div>
+      <p style="margin-top:12px;">Школа программирования для детей и подростков.</p>
+    </div>
+    <div class="f-col f-block"><h3>Курсы</h3><ul><li>Scratch</li><li>Python</li><li>Веб-разработка</li><li>Unity</li></ul></div>
+    <div class="f-col f-block"><h3>Школа</h3><ul><li>О нас</li><li>Преподаватели</li><li>Вакансии</li></ul></div>
+    <div class="f-col f-block"><h3>Контакты</h3><ul><li>[ТЕЛЕФОН]</li><li>[EMAIL]</li><li>[АДРЕС ФИЛИАЛА]</li></ul></div>
+  </div>
+</footer>
+
+  <!-- Окно записи на занятие -->
+<dialog class="trial-dialog" id="trialDialog" aria-labelledby="trialTitle">
+  <form id="trialForm" class="trial-form" novalidate>
+    <div class="trial-head">
+      <h2 class="trial-title" id="trialTitle">Запись на пробный урок</h2>
+      <button type="button" class="dialog-close" id="trialClose" aria-label="Закрыть окно">×</button>
+    </div>
+    <p class="trial-sub">Бесплатно, 60 минут. Мы перезвоним, чтобы подтвердить время.</p>
+
+    <div class="form-success" id="trialSuccess" role="status" aria-live="polite"></div>
+
+    <div class="form-field">
+      <label class="field-label" for="t-child">Имя ребёнка *</label>
+      <input class="field" id="t-child" name="child" type="text" autocomplete="off" required>
+      <span class="field-error"></span>
+    </div>
+
+    <div class="form-field">
+      <label class="field-label" for="t-age">Возраст *</label>
+      <input class="field" id="t-age" name="age" type="text" inputmode="numeric" placeholder="от 5 до 18 лет" required>
+      <span class="field-error"></span>
+    </div>
+
+    <div class="form-field">
+      <label class="field-label" for="t-course">Курс *</label>
+      <select class="field" id="t-course" name="course" required>
+        <option value="">Выберите курс</option>
+        <option>Scratch: первые игры (7–10 лет)</option>
+        <option>Python с нуля (11–14 лет)</option>
+        <option>Веб: HTML, CSS, JS (14+ лет)</option>
+        <option>Разработка игр на Unity (13+ лет)</option>
+      </select>
+      <span class="field-error"></span>
+    </div>
+
+    <div class="form-field">
+      <label class="field-label" for="t-date">Удобная дата *</label>
+      <input class="field" id="t-date" name="date" type="date" required>
+      <span class="field-error"></span>
+    </div>
+
+    <div class="form-field">
+      <label class="field-label" for="t-phone">Телефон родителя *</label>
+      <input class="field" id="t-phone" name="phone" type="tel" autocomplete="tel" placeholder="+7 900 000-00-00" required>
+      <span class="field-error"></span>
+    </div>
+
+    <div class="form-field">
+      <label class="field-label" for="t-email">E-mail (необязательно)</label>
+      <input class="field" id="t-email" name="email" type="email" autocomplete="email" placeholder="name@example.com">
+      <span class="field-error"></span>
+    </div>
+
+    <div class="form-field">
+      <label class="consent">
+        <input type="checkbox" id="t-consent" name="consent" required>
+        <span>Согласен на обработку персональных данных для записи на занятие.</span>
+      </label>
+      <span class="field-error"></span>
+    </div>
+
+    <button class="btn btn-primary btn-block" type="submit">Записаться</button>
+  </form>
+</dialog>
+
+<!-- Окно входа с выбором роли -->
+<dialog class="trial-dialog auth-dialog" id="authDialog" aria-labelledby="authTitle">
+  <form id="authForm" class="trial-form" novalidate>
+    <div class="trial-head">
+      <h2 class="trial-title" id="authTitle">Вход в приложение</h2>
+      <button type="button" class="dialog-close" id="authClose" aria-label="Закрыть окно">×</button>
+    </div>
+    <p class="trial-sub">Выберите роль. От неё зависит, какие действия будут доступны в приложении.</p>
+
+    <fieldset class="auth-roles">
+      <legend class="sr-only">Роль</legend>
+      <label class="auth-role">
+        <input type="radio" name="role" value="viewer">
+        <span class="auth-role-title">Гость</span>
+        <span class="auth-role-text">Только просмотр заказов, клиентов и отчёта</span>
+      </label>
+      <label class="auth-role">
+        <input type="radio" name="role" value="manager" checked>
+        <span class="auth-role-title">Менеджер</span>
+        <span class="auth-role-text">Клиенты, новые заказы, смена статусов</span>
+      </label>
+      <label class="auth-role">
+        <input type="radio" name="role" value="admin">
+        <span class="auth-role-title">Администратор</span>
+        <span class="auth-role-text">Всё, включая программы и удаление записей</span>
+      </label>
+    </fieldset>
+
+    <div class="form-field" data-field="role">
+      <div class="field-error" id="authError"></div>
+    </div>
+
+    <button type="submit" class="btn btn-primary btn-block">Войти и открыть приложение</button>
+  </form>
+</dialog>
+
+<script src="js/auth.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

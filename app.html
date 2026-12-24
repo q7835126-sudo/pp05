@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Система учёта заказов ПО — KiberOne</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="app-body">
+
+<header class="site-header container">
+  <div class="grid">
+    <a class="logo h-logo" href="index.html">KiberOne<span>.</span></a>
+    <div class="app-role h-nav">
+      <span class="app-role-badge" id="roleBadge" hidden></span>
+    </div>
+    <div class="header-actions h-actions">
+      <button class="btn btn-soft app-btn-sm" id="resetData" type="button" data-need="delete">Сбросить данные</button>
+      <button class="btn btn-dark app-btn-sm" id="logoutBtn" type="button" hidden>Выйти</button>
+    </div>
+  </div>
+</header>
+
+<!-- Экран для тех, кто не вошёл: содержимое приложения не показывается -->
+<section class="container app-gate" id="appGate" hidden>
+  <h1 class="h2">Войдите, чтобы открыть приложение</h1>
+  <p class="lead">Вход выполняется на главной странице. Выберите роль: гость, менеджер или администратор.</p>
+  <a class="btn btn-primary" href="index.html" style="min-width:300px;margin-top:24px;">Перейти на главную</a>
+</section>
+
+<main class="container app-main" id="appMain" hidden>
+  <div class="grid">
+    <nav class="app-tabs full" aria-label="Разделы">
+      <button class="app-tab is-active" type="button" data-tab="orders">Заказы</button>
+      <button class="app-tab" type="button" data-tab="clients">Клиенты</button>
+      <button class="app-tab" type="button" data-tab="products">Программы</button>
+      <button class="app-tab" type="button" data-tab="report">Отчёт</button>
+    </nav>
+
+    <div id="alertBox" class="app-alert full" role="alert" hidden></div>
+
+    <!-- Заказы -->
+    <section class="app-panel full" id="tab-orders">
+      <div class="app-toolbar">
+        <input class="field app-search" id="orderSearch" type="search" placeholder="Поиск по клиенту, программе, комментарию" aria-label="Поиск заказов">
+        <select class="field app-select" id="orderStatus" aria-label="Фильтр по статусу">
+          <option value="all">Все статусы</option>
+          <option value="new">Новый</option>
+          <option value="approved">Подтверждён</option>
+          <option value="paid">Оплачен</option>
+          <option value="activated">Активирован</option>
+          <option value="cancelled">Отменён</option>
+        </select>
+        <select class="field app-select" id="orderSort" aria-label="Сортировка">
+          <option value="id">По номеру</option>
+          <option value="sum">По сумме</option>
+          <option value="client">По клиенту</option>
+          <option value="status">По статусу</option>
+        </select>
+        <button class="btn btn-dark app-btn-sm" id="orderSortDir" type="button" data-dir="asc">↑ По возрастанию</button>
+        <button class="btn btn-primary app-btn-sm" id="newOrderBtn" type="button" data-need="order.create">Новый заказ</button>
+      </div>
+
+      <form class="app-form" id="orderForm" novalidate hidden>
+        <h3 class="app-form-title">Новый заказ</h3>
+        <div class="app-form-grid">
+          <div class="form-field" data-field="client_id">
+            <label class="field-label" for="o-client">Клиент</label>
+            <select class="field" id="o-client" name="client_id"></select>
+            <div class="field-error"></div>
+          </div>
+          <div class="form-field" data-field="product_id">
+            <label class="field-label" for="o-product">Программа</label>
+            <select class="field" id="o-product" name="product_id"></select>
+            <div class="field-error"></div>
+          </div>
+          <div class="form-field" data-field="quantity">
+            <label class="field-label" for="o-qty">Количество</label>
+            <input class="field" id="o-qty" name="quantity" type="number" min="1" max="999" step="1" value="1">
+            <div class="field-error"></div>
+          </div>
+          <div class="form-field" data-field="comment">
+            <label class="field-label" for="o-comment">Комментарий</label>
+            <input class="field" id="o-comment" name="comment" maxlength="500">
+            <div class="field-error"></div>
+          </div>
+        </div>
+        <div class="app-form-actions">
+          <button class="btn btn-primary app-btn-sm" type="submit">Создать заказ</button>
+          <button class="btn btn-soft app-btn-sm" type="button" data-close-form="orderForm">Отмена</button>
+        </div>
+      </form>
+
+      <div class="app-table-wrap">
+        <table class="app-table" id="ordersTable">
+          <thead>
+            <tr>
+              <th>№</th><th>Клиент</th><th>Программа</th><th>Кол-во</th><th>Сумма</th><th>Статус</th><th>Действия</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <p class="app-empty" id="ordersEmpty" hidden>Заказов по условиям поиска нет.</p>
+      </div>
+    </section>
+
+    <!-- Клиенты -->
+    <section class="app-panel full" id="tab-clients" hidden>
+      <div class="app-toolbar">
+        <input class="field app-search" id="clientSearch" type="search" placeholder="Поиск по ФИО, e-mail, компании" aria-label="Поиск клиентов">
+        <button class="btn btn-primary app-btn-sm" id="newClientBtn" type="button" data-need="client.write">Новый клиент</button>
+      </div>
+
+      <form class="app-form" id="clientForm" novalidate hidden>
+        <h3 class="app-form-title" id="clientFormTitle">Новый клиент</h3>
+        <input type="hidden" id="c-id">
+        <div class="app-form-grid">
+          <div class="form-field" data-field="name">
+            <label class="field-label" for="c-name">ФИО</label>
+            <input class="field" id="c-name" name="name" maxlength="100">
+            <div class="field-error"></div>
+          </div>
+          <div class="form-field" data-field="email">
+            <label class="field-label" for="c-email">E-mail</label>
+            <input class="field" id="c-email" name="email" type="email" maxlength="120">
+            <div class="field-error"></div>
+          </div>
+          <div class="form-field" data-field="phone">
+            <label class="field-label" for="c-phone">Телефон</label>
+            <input class="field" id="c-phone" name="phone" type="tel" maxlength="20">
+            <div class="field-error"></div>
+          </div>
+          <div class="form-field" data-field="company">
+            <label class="field-label" for="c-company">Компания (необязательно)</label>
+            <input class="field" id="c-company" name="company" maxlength="120">
+            <div class="field-error"></div>
+          </div>
+        </div>
+        <div class="app-form-actions">
+          <button class="btn btn-primary app-btn-sm" type="submit">Сохранить</button>
+          <button class="btn btn-soft app-btn-sm" type="button" data-close-form="clientForm">Отмена</button>
+        </div>
+      </form>
+
+      <div class="app-table-wrap">
+        <table class="app-table" id="clientsTable">
+          <thead><tr><th>№</th><th>ФИО</th><th>E-mail</th><th>Телефон</th><th>Компания</th><th>Действия</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="app-empty" id="clientsEmpty" hidden>Клиентов по условиям поиска нет.</p>
+      </div>
+    </section>
+
+    <!-- Программы -->
+    <section class="app-panel full" id="tab-products" hidden>
+      <div class="app-toolbar">
+        <span class="app-hint">Редактирование программ доступно администратору.</span>
+        <button class="btn btn-primary app-btn-sm" id="newProductBtn" type="button" data-need="product.write">Новая программа</button>
+      </div>
+
+      <form class="app-form" id="productForm" novalidate hidden>
+        <h3 class="app-form-title" id="productFormTitle">Новая программа</h3>
+        <input type="hidden" id="p-id">
+        <div class="app-form-grid">
+          <div class="form-field" data-field="title">
+            <label class="field-label" for="p-title">Название</label>
+            <input class="field" id="p-title" name="title" maxlength="120">
+            <div class="field-error"></div>
+          </div>
+          <div class="form-field" data-field="vendor">
+            <label class="field-label" for="p-vendor">Производитель</label>
+            <input class="field" id="p-vendor" name="vendor" maxlength="80">
+            <div class="field-error"></div>
+          </div>
+          <div class="form-field" data-field="category">
+            <label class="field-label" for="p-category">Категория</label>
+            <input class="field" id="p-category" name="category" maxlength="80">
+            <div class="field-error"></div>
+          </div>
+          <div class="form-field" data-field="price">
+            <label class="field-label" for="p-price">Цена, ₽</label>
+            <input class="field" id="p-price" name="price" type="number" min="1" step="1">
+            <div class="field-error"></div>
+          </div>
+          <div class="form-field" data-field="seats">
+            <label class="field-label" for="p-seats">Устройств</label>
+            <input class="field" id="p-seats" name="seats" type="number" min="1" max="999" step="1">
+            <div class="field-error"></div>
+          </div>
+          <div class="form-field" data-field="term_months">
+            <label class="field-label" for="p-term">Срок, мес.</label>
+            <input class="field" id="p-term" name="term_months" type="number" min="1" max="60" step="1">
+            <div class="field-error"></div>
+          </div>
+        </div>
+        <div class="app-form-actions">
+          <button class="btn btn-primary app-btn-sm" type="submit">Сохранить</button>
+          <button class="btn btn-soft app-btn-sm" type="button" data-close-form="productForm">Отмена</button>
+        </div>
+      </form>
+
+      <div class="app-table-wrap">
+        <table class="app-table" id="productsTable">
+          <thead><tr><th>№</th><th>Название</th><th>Категория</th><th>Цена</th><th>Устройств</th><th>Срок</th><th>Действия</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Отчёт -->
+    <section class="app-panel full" id="tab-report" hidden>
+      <div class="app-kpis">
+        <div class="app-kpi"><span>Всего заказов</span><strong id="kpiTotal">0</strong></div>
+        <div class="app-kpi"><span>Выручка (оплачено и активировано)</span><strong id="kpiRevenue">0 ₽</strong></div>
+        <div class="app-kpi"><span>Новых заказов</span><strong id="kpiNew">0</strong></div>
+      </div>
+      <h3 class="app-form-title">Заказы по статусам</h3>
+      <table class="app-table" id="statusTable">
+        <thead><tr><th>Статус</th><th>Количество</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <h3 class="app-form-title">Продажи по программам</h3>
+      <table class="app-table" id="productReportTable">
+        <thead><tr><th>Программа</th><th>Единиц</th><th>Сумма</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="app-empty" id="productReportEmpty" hidden>Оплаченных или активированных заказов пока нет.</p>
+    </section>
+  </div>
+</main>
+
+<script src="js/db.js"></script>
+<script src="js/business.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
