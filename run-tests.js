@@ -1,7 +1,3 @@
-/*
- * Тесты клиентского приложения KiberOne (без внешних зависимостей).
- * Запуск: node tests/run-tests.js
- */
 'use strict';
 
 var assert = require('assert');
@@ -41,7 +37,7 @@ function throwsCode(fn, code) {
   throw new Error('ожидалась ошибка ' + code);
 }
 
-// ---- 1. Имитация БД --------------------------------------------------------
+// 1 Имитация БД
 test('DB-01', 'Загрузка начальных тестовых данных', function () {
   var db = freshDb();
   assert.strictEqual(db.table('products').all().length, 4);
@@ -114,7 +110,7 @@ test('DB-11', 'Сохранение данных между сеансами (п
   var storage = memoryStorage();
   var db1 = freshDb(storage);
   db1.table('clients').insert({ name: 'Сохранённый Клиент', email: 's@s.ru', phone: '+79000000002', company: null });
-  // Имитация перезапуска приложения: новый объект БД на том же хранилище
+
   var db2 = new Database({ storage: storage });
   var names = db2.table('clients').all().map(function (c) { return c.name; });
   assert.ok(names.indexOf('Сохранённый Клиент') !== -1);
@@ -136,7 +132,7 @@ test('DB-13', 'Повреждённые данные в хранилище не 
   assert.strictEqual(db.table('clients').all().length, 0);
 });
 
-// ---- 2. Валидация ----------------------------------------------------------
+// 2 Валидация
 test('VAL-01', 'Клиент: корректные данные проходят проверку', function () {
   var v = BIZ.validateClient({ name: 'Иван Иванов', email: 'ivan@mail.ru', phone: '+7 (903) 555-01-01', company: '' });
   assert.ok(v.ok);
@@ -167,7 +163,7 @@ test('VAL-05', 'Заказ: не выбраны клиент и программ
   assert.ok(v.errors.client_id && v.errors.product_id);
 });
 
-// ---- 3. Бизнес-логика, роли, статусы ---------------------------------------
+// 3 Бизнес-логика, роли, статусы
 test('BIZ-01', 'Менеджер создаёт заказ; статус по умолчанию «Новый»', function () {
   var db = freshDb();
   var o = BIZ.createOrder(db, 'manager', { client_id: 2, product_id: 3, quantity: 2, comment: 'тест' });
@@ -258,7 +254,7 @@ test('BIZ-13', 'Программа может редактировать тол�
   assert.ok(p.id);
 });
 
-// ---- 4. Поиск, фильтрация, сортировка, отчёты -----------------------------
+// 4 Поиск, фильтрация, сортировка, отчёты
 test('UI-01', 'Поиск по имени клиента', function () {
   var db = freshDb();
   var rows = BIZ.filterAndSort(BIZ.orderRows(db), { query: 'смирнова' });
@@ -291,7 +287,6 @@ test('UI-04', 'Сумма заказа = цена × количество', func
 test('REP-01', 'Отчёт: выручка только по оплаченным и активированным заказам', function () {
   var db = freshDb();
   var rep = BIZ.report(db);
-  // Оплачен: 8900*2 = 17800; Активирован: 2490*1 = 2490; Новый не учитывается
   assert.strictEqual(rep.revenue, 17800 + 2490);
   assert.strictEqual(rep.totalOrders, 3);
 });
@@ -316,7 +311,7 @@ test('REP-04', 'Денежный формат', function () {
   assert.ok(BIZ.formatRub(12900).indexOf('₽') !== -1);
 });
 
-// ---- 5. Заявка с сайта (kupka.html → app.html) -----------------------------
+// 5 Заявка с сайта (kupka.html → app.html)
 test('SITE-01', 'Заявка с сайта создаёт заказ со статусом «Новый»', function () {
   var storage = memoryStorage();
   var db = freshDb(storage);
@@ -332,7 +327,6 @@ test('SITE-02', 'Заявка видна в приложении после пе
   var storage = memoryStorage();
   var site = freshDb(storage);
   BIZ.createSiteOrder(site, { program: 1, devices: '1', name: 'Новый Гость', contact: '+79001112233' });
-  // Приложение открывается с тем же хранилищем
   var app = new Database({ storage: storage });
   var rows = BIZ.orderRows(app);
   assert.ok(rows.some(function (r) { return r.client === 'Новый Гость' && r.status === 'new'; }));
@@ -387,7 +381,7 @@ test('SITE-07', 'Несуществующая лицензия отклоняе�
   }
 });
 
-// ---- Итог ------------------------------------------------------------------
+// Итог
 var lines = [];
 lines.push('ID\tТест\tРезультат\tКомментарий');
 results.forEach(function (r) {
