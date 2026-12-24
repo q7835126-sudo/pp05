@@ -1,7 +1,3 @@
-/*
- * Страница покупки ПО: список лицензий из общей базы и отправка заявки
- * в учёт заказов (app.html). Использует KiberDB и KiberBiz.
- */
 (function () {
   'use strict';
 
@@ -10,7 +6,7 @@
   if (!DB || !BIZ) return;
 
   var db = new DB.Database();
-  db.seed(); // если посетитель открыл сайт раньше приложения, товары уже есть
+  db.seed();
 
   function esc(v) {
     return String(v === null || v === undefined ? '' : v)
@@ -18,7 +14,6 @@
       .replace(/"/g, '&quot;');
   }
 
-  // Список лицензий в поле «Программа»
   function fillPrograms() {
     var select = document.getElementById('program');
     if (!select) return;
@@ -34,7 +29,6 @@
     if (current) select.value = current;
   }
 
-  // Заявка из формы: возвращает созданный заказ или бросает BizError с полями
   function placeOrder(form) {
     var el = form.elements;
     return BIZ.createSiteOrder(db, {
